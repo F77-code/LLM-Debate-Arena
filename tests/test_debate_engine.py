@@ -26,21 +26,6 @@ class FailingLLM(BaseLLM):
         raise RuntimeError("simulated LLM failure")
 
 
-def _make_engine_with_stubs(
-    pro_stub: BaseLLM,
-    contra_stub: BaseLLM,
-    judge_stub: BaseLLM,
-) -> DebateEngine:
-    """Return a DebateEngine whose `get_llm` is monkey-patched to use stubs."""
-    engine = DebateEngine()
-
-    def fake_get_llm(name: str) -> BaseLLM:
-        return {"gpt": pro_stub, "gemini": contra_stub, "judge": judge_stub}[name]
-
-    engine._get_llm = fake_get_llm  # type: ignore[attr-defined]
-    return engine
-
-
 async def _run_with_stubs(
     pro_stub: BaseLLM,
     contra_stub: BaseLLM,
