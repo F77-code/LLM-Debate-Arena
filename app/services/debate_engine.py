@@ -1,6 +1,7 @@
 from fastapi import HTTPException
 
 from app.core.logger import get_logger
+from app.llm.base import BaseLLM
 from app.llm.registry import get_llm
 from app.models.debate import DebateMessage, DebateRequest, DebateResponse
 from app.services.prompt_builder import (
@@ -65,7 +66,7 @@ class DebateEngine:
     async def _call_llm(
         self,
         *,
-        llm,
+        llm: BaseLLM,
         prompt: str,
         max_tokens: int,
         label: str,
