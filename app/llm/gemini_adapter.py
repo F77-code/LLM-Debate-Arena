@@ -16,6 +16,7 @@ logger = get_logger(__name__)
 class GeminiLLM(BaseLLM):
     """Google Gemini adapter using the google-generativeai SDK.
 
+    Defaults to gemini-2.0-flash (fast, free-tier friendly).
     Runs the synchronous SDK call in a thread pool to keep the event loop free.
     Retries on ResourceExhausted (quota) and generic GoogleAPIError.
     """
