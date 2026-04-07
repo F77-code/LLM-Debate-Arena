@@ -32,7 +32,7 @@ class GeminiLLM(BaseLLM):
         for attempt in range(1, settings.llm_retry_attempts + 1):
             try:
                 # google-generativeai SDK is sync; offload to thread pool
-                loop = asyncio.get_event_loop()
+                loop = asyncio.get_running_loop()
                 response = await loop.run_in_executor(
                     None,
                     lambda: self._model.generate_content(
@@ -70,8 +70,6 @@ class GeminiLLM(BaseLLM):
 
 
 if __name__ == "__main__":
-    import asyncio
-
     async def _smoke_test():
         llm = GeminiLLM()
         result = await llm.generate("Say hello in one sentence.", max_tokens=50)
