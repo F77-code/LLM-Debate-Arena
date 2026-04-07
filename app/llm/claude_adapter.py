@@ -60,8 +60,6 @@ class ClaudeLLM(BaseLLM):
 
 
 if __name__ == "__main__":
-    import asyncio
-
     async def _smoke_test():
         llm = ClaudeLLM()
         print(await llm.generate("Say hello in one sentence.", max_tokens=50))
