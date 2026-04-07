@@ -19,16 +19,18 @@ def register(name: str):
 def get_llm(name: str) -> "BaseLLM":
     """Instantiate and return a registered LLM adapter by name.
 
-    Supported names: "gpt", "gemini".
+    Supported names: "gpt", "gemini", "claude", "grok", "deepseek".
     Extend the registry by decorating new adapter classes with @register("name").
 
     Raises:
         ValueError: If the requested model name is not registered.
     """
-    # Lazy import to avoid circular deps and to allow the registry to be used
-    # before all adapters are imported.
-    import app.llm.openai_adapter  # noqa: F401
-    import app.llm.gemini_adapter  # noqa: F401
+    # Lazy imports — each module self-registers via @register on import.
+    import app.llm.openai_adapter   # noqa: F401
+    import app.llm.gemini_adapter   # noqa: F401
+    import app.llm.claude_adapter   # noqa: F401
+    import app.llm.grok_adapter     # noqa: F401
+    import app.llm.deepseek_adapter  # noqa: F401
 
     if name not in _registry:
         available = ", ".join(sorted(_registry.keys()))
