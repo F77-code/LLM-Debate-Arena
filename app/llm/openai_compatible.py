@@ -6,6 +6,7 @@ and model name.
 """
 
 import asyncio
+from typing import Any
 
 import openai
 
@@ -23,7 +24,7 @@ class OpenAICompatibleLLM(BaseLLM):
     _provider_name: str = "openai-compatible"
 
     def __init__(self, *, api_key: str, model: str, base_url: str | None = None) -> None:
-        client_kwargs: dict = {"api_key": api_key}
+        client_kwargs: dict[str, Any] = {"api_key": api_key}
         if base_url:
             client_kwargs["base_url"] = base_url
         self._client = openai.AsyncOpenAI(**client_kwargs)
